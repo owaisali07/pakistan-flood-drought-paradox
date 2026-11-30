@@ -128,7 +128,6 @@ DECL = f"""## Statements and Declarations
 
 **Competing interests** The authors have no relevant financial or non-financial interests to disclose.
 
-**Author contributions** Author contributions are provided on the separate title page to preserve anonymity during double-blind review.
 
 **Data availability** All input data are openly available from their providers: NEX-GDDP-CMIP6 from the NASA Center for Climate Simulation, CHIRPS v2.0 from the UCSB Climate Hazards Center, ERA5-Land from the Copernicus Climate Data Store, CMIP6 warming-level crossing years [@hauser2019], SSP population grids [@wang2022pop], ESA WorldCover 2021, SoilGrids, Pakistan Bureau of Statistics census and survey tables, and the Meta relative wealth index. The district-level datasets generated in this study (paradox classes, effective-rainfall and soil-moisture changes, risk components, policy typology and storage curves) are provided as Online Resource 2 and are archived in a public repository whose link is given on the title page.
 
@@ -475,7 +474,6 @@ This Online Resource supports the article. It contains Table S1 (skill and weigh
 
 **Competing interests** The authors have no relevant financial or non-financial interests to disclose.
 
-**Author contributions** Conceptualization: Owais Ali, Muhammad Shahid Iqbal; Methodology: Owais Ali; Software: Owais Ali; Formal analysis and investigation: Owais Ali; Visualization: Owais Ali; Writing – original draft preparation: Owais Ali; Writing – review and editing: Muhammad Shahid Iqbal, Owais Ali; Supervision: Muhammad Shahid Iqbal. All authors read and approved the final manuscript.
 
 **Data availability** All input data are openly available from their providers (listed in the manuscript). The district-level datasets generated in this study are provided as Online Resource 2 and archived at {REPO_URL}.
 
