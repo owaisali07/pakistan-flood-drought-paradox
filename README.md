@@ -38,7 +38,7 @@ NEX-GDDP-CMIP6 (NASA NCCS) · CHIRPS v2.0 (UCSB CHC) · ERA5-Land (Copernicus CD
 ## Contents
 - `scripts/`: the full pipeline
 - `config.yaml`: periods, warming levels, thresholds, model settings and data paths
-- `results/`: district-level CSV outputs, `key_numbers.json`, and `district_results_workbook.xlsx` (Online Resource 2)
+- `results/`: district-level CSV outputs, `key_numbers.json`, `Online_Resource_1_supplementary.pdf` (Tables S1–S5, Figs. S1–S2) and `district_results_workbook.xlsx` (Online Resource 2)
 - `policy/`: district typology, priority matrix, storage-gap curves, recommendations and automated district briefs
 - `figures/`: figure previews (PNG)
 - `logs/`: `RUN_LOG.md` and per-step manifests (inputs, outputs, hashes, timings)

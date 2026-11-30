@@ -67,6 +67,13 @@ EDITS = [
      "identify where and upon whom the compounding burden will fall—the question of who bears the risk that sits at the heart of environmental decision-making [@deoliveira2026]—"),
     # supplementary references point to Online Resource 1
     ("(Fig. S1)", "(Online Resource 1, Fig. S1)"),
+    ("using the distance D_i of their normalized scores from an ideal model,",
+     "using the distance D_i of their normalized scores from an ideal model (scores and weights of all models in Online Resource 1, Table S1),"),
+    ("against ERA5-Land soil moisture, and against the observed decade 2015–2025.",
+     "against ERA5-Land soil moisture, and against the observed decade 2015–2025 (Online Resource 1, Tables S3 and S4)."),
+    ("storage capacity, runoff function, model weighting and vulnerability weighting.",
+     "storage capacity, runoff function, model weighting and vulnerability weighting (Online Resource 1, Table S2)."),
+    ("and simulated dry spells remain too long.", "and simulated dry spells remain too long (Online Resource 1, Fig. S2)."),
 ]
 for a, b in EDITS:
     if a not in MAIN:
@@ -256,6 +263,15 @@ with Run("20_build_esd_submission") as R:
             for b, cell in enumerate(row):
                 c = t.cell(a, b); c.text = ""
                 runs(fmt(c.paragraphs[0], L, 1.0, 0, 0), cell, size, True if a == 0 else None)
+        # column widths proportional to content length (header words count less), so long labels get room
+        lens = [max(max((len(r[b]) for r in rows[1:]), default=4), int(max(len(w) for w in rows[0][b].split()) * 1.5) + 2)
+                for b in range(len(rows[0]))]
+        lens = [min(max(x, 9), 32) for x in lens]
+        t.autofit = False
+        for b, x in enumerate(lens):
+            w = Cm(TEXT_W * x / sum(lens))
+            for a in range(len(rows)):
+                t.cell(a, b).width = w
         fmt(D.add_paragraph(), J, 1.0, 0, 6)
 
     def render(D, md, fig_dir=FIG):
@@ -307,9 +323,92 @@ with Run("20_build_esd_submission") as R:
         else:
             R.note(f"PDF failed for {path.name}: {r.stdout[-200:]} {r.stderr[-200:]}")
 
+    # ---- Online Resource 1 content (Tables S1-S5, Figs. S1-S2), all values read from results/
+    ts1 = SUPP[SUPP.index("**Table S1.**"):SUPP.index("![**Fig. S1")].strip()
+    ts1 = ts1.replace("**Table S1.** GCM skill (district medians, 1985–2014) and ensemble weights.",
+                      "**Table S1** Skill of the 33 CMIP6 models against observations (district medians, 1985–2014) and ensemble weights. "
+                      "KGE, Kling–Gupta efficiency of monthly precipitation (P) and reference evapotranspiration (ET0); Perkins score, "
+                      "skill score of the daily wet-day rainfall distribution; S_proc, process skill; rank, compromise-programming rank; "
+                      "weight, skill- and independence-based ensemble weight")
+
+    def num(x, d=0):
+        if pd.isna(x):
+            return "–"
+        return f"{x:.{d}f}" if d else f"{x:.0f}"
+    q = pd.read_csv(RES / "qdm_split_sample_interleaved_summary.csv")
+    ts2 = pd.DataFrame({"Variable": q["var"].map({"pr": "Precipitation", "et0": "ET0"}),
+                        "Series": q["version"].map({"raw": "Raw NEX-GDDP-CMIP6", "qdm": "Bias-adjusted (QDM)"}),
+                        "Annual bias (%)": q.annual_bias_pct_median.map(lambda x: num(x, 1)),
+                        "Absolute annual bias (%)": q.annual_abs_bias_pct_median.map(lambda x: num(x, 1)),
+                        "Wet-day frequency bias (%)": q.wetday_freq_bias_pct_median.map(lambda x: num(x, 1)),
+                        "Absolute 95th-percentile bias (%)": q.p95_abs_bias_pct_median.map(lambda x: num(x, 1))})
+    o = pd.read_csv(RES / "out_of_sample_2015_2025.csv")
+    MN = {"D50": "D50 (days)", "d_D50": "ΔD50", "CDD": "CDD (days)", "d_CDD": "ΔCDD", "Rx5day": "Rx5day (mm)", "d_Rx5day": "ΔRx5day",
+          "prcptot": "Annual precipitation (mm)", "d_prcptot": "ΔAnnual precipitation"}
+    ts3 = pd.DataFrame({"Metric": o["metric"].map(lambda m: MN.get(m, m.replace("_", " "))),
+                        "Districts inside 5–95% range (%)": (o.coverage_5_95 * 100).map(lambda x: num(x)),
+                        "Spatial correlation r": o.spatial_r.map(lambda x: num(x, 2)),
+                        "Observed median": o.obs_median.map(lambda x: num(x, 2)),
+                        "Model median": o.model_median.map(lambda x: num(x, 2))})
+    sv = pd.read_csv(RES / "sensitivity_summary.csv")
+    sv["variant"] = (sv["variant"].str.replace("stylised", "stylized")
+                     .str.replace("(CHIRPS, HG-SPEI, weights, 80%/FDR 0.05)",
+                                  "(CHIRPS, Hargreaves SPEI, skill weights, 80% agreement, FDR 0.05)", regex=False))
+    ts4 = pd.DataFrame({"Variant": sv.variant, "GWL": sv.window.map({"gwl2.0": "+2 °C", "gwl3.0": "+3 °C"}),
+                        "Paradox": sv.paradox.map(num),
+                        "WYD SPEI": sv.wetter_yet_drier_spei.map(num),
+                        "WYD SSI": sv.wetter_yet_drier_ssi.map(num),
+                        "EF decline": sv.EF_robust_down.map(num),
+                        "Median ΔEF (pp)": sv.median_dEF_pp.map(lambda x: num(x, 2))})
+    figs = re.findall(r"!\[.*\]\(.*\)", SUPP)
+    fig_md = "\n\n".join(re.sub(r"!\[\*\*Fig\. (S\d+)\.\*\*\s*(.*)\]\((.*)\)",
+                                lambda m: f"![**Fig. {m.group(1)}** {m.group(2).rstrip('. ')}]({m.group(3)})", f) for f in figs)
+    md_t = ns["md_table"]
+    esm = us(f"""## Contents
+
+This Online Resource supports the article. It contains Table S1 (skill and weights of the CMIP6 models), Table S2 (sensitivity of the headline counts to methodological choices), Table S3 (split-sample validation of the bias adjustment), Table S4 (out-of-sample evaluation against the observed decade 2015–2025) and Figs. S1–S2. District-level results are provided in Online Resource 2 (Excel workbook; sheets listed in Table S5).
+
+## Model evaluation and weighting
+
+{ts1}
+
+## Sensitivity analysis
+
+**Table S2** Sensitivity of the headline district counts to methodological choices. Columns give the number of districts classified as paradox, wetter yet drier by SPEI-3 (WYD SPEI) or by soil moisture (WYD SSI), and with a robust decline in the effective-rainfall fraction (EF decline), and the median change in that fraction (ΔEF), at each global warming level (GWL). Each variant changes one choice relative to the reference configuration; – indicates a quantity that the variant does not affect or that was not recomputed for it. S_max, soil-water storage capacity; RR, runoff ratio; SSI, standardized soil-moisture index; pp, percentage points
+
+{md_t(ts4)}
+## Validation of the bias adjustment
+
+**Table S3** Split-sample validation of daily quantile delta mapping (QDM). Odd years of 1985–2014 were used for calibration and even years for evaluation; values are district medians, across models, of the bias relative to observations (CHIRPS precipitation; ERA5-Land-based ET0). A chronological split (1985–1999 versus 2000–2014) is not used as the primary test because CHIRPS wet-day frequency itself shifts by about 21% between the two halves
+
+{md_t(ts2)}
+## Out-of-sample evaluation, 2015–2025
+
+**Table S4** Evaluation of the SSP2-4.5 ensemble against the observed decade 2015–2025, which was not used for bias adjustment or weighting. Coverage is the share of the 160 districts whose observed value lies within the ensemble 5–95% range; Δ denotes the change relative to 1985–2014
+
+{md_t(ts3)}
+## Supplementary figures
+
+{fig_md}
+
+## District-level results (Online Resource 2)
+
+**Table S5** Sheets of Online Resource 2 (Excel workbook)
+
+| Sheet | Content |
+|---|---|
+| district_policy | District typology, hazard and vulnerability tiers, changes at +2 °C and recommended interventions |
+| paradox_classes | Paradox classification per district, warming level or period, and scenario |
+| risk | Hazard, exposure, vulnerability and risk, quintiles and LISA clusters per epoch and scenario |
+| storage_gap | Storage stress test: change in drought months and storage gap per district |
+| gcm_weights | CMIP6 model skill and ensemble weights |
+""")
+    ESM_MD = esm
     # ---- 1. anonymised manuscript
     D = new_doc()
     render(D, f"# {TITLE}\n\n" + body)
+    D.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+    render(D, "# Online Resource 1: Supplementary information\n\n" + ESM_MD)
     D.core_properties.author = ""; D.core_properties.last_modified_by = ""; D.core_properties.title = TITLE
     D.core_properties.comments = ""
     p_man = OUT / "Manuscript" / "Manuscript_anonymised.docx"
@@ -328,10 +427,8 @@ with Run("20_build_esd_submission") as R:
         rr = q.add_run(txt); rr.font.size = Pt(10)
     q = fmt(T.add_paragraph(), L, 1.15, 0, 3); rr = q.add_run("†"); rr.font.superscript = True; rr.font.size = Pt(10)
     rr = q.add_run(f"Corresponding author: {CORR[0]}. E-mail: {CORR[1]}"); rr.font.size = Pt(10)
-    for nm, _, _ in AUTHORS:
-        oid = ORCID.get(nm)
-        runs(fmt(T.add_paragraph(), L, 1.15, 0, 2),
-             f"ORCID ({nm}): " + (f"https://orcid.org/{oid}" if oid else "[16-digit ORCID to be added]"), 10)
+    for nm, oid in ORCID.items():
+        runs(fmt(T.add_paragraph(), L, 1.15, 0, 2), f"ORCID ({nm}): https://orcid.org/{oid}", 10)
     tp = f"""
 **Article type** Original Paper
 
@@ -364,11 +461,6 @@ with Run("20_build_esd_submission") as R:
     E = new_doc(line_numbers=False)
     runs(fmt(E.add_paragraph(), L, 1.15, 0, 4), "Online Resource 1", 14, True)
     runs(fmt(E.add_paragraph(), L, 1.15, 0, 12), f"Supplementary information for: {TITLE}", 11)
-    esm = us(SUPP)
-    esm = re.sub(r"!\[\*\*Fig\. (S\d+)\.\*\*\s*(.*)\]\((.*)\)", lambda m: f"![**Fig. {m.group(1)}** {m.group(2).rstrip('. ')}]({m.group(3)})", esm)
-    esm = esm.replace("## Supplementary material", "## Supplementary figures and tables")
-    esm = re.sub(r"The supplementary material contains.*?\n", "This file contains Table S1 (skill and ensemble weights of the 33 CMIP6 models) and Figs. S1–S2. District-level results are provided in Online Resource 2 (Excel workbook).\n", esm)
-    esm = esm.replace("**Table S1.**", "**Table S1**")
     render(E, esm)
     p_esm = OUT / "Online_Resources" / "Online_Resource_1.docx"
     E.save(p_esm); R.out(p_esm); to_pdf(p_esm)
