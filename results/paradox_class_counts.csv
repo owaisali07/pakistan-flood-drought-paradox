@@ -1,0 +1,11 @@
+window,scenario,drier-only,no robust change,paradox,wetter-only
+far,ssp245,28,0,117,15
+far,ssp585,13,0,140,7
+gwl1.5,gwl,11,1,74,74
+gwl2.0,gwl,16,1,108,35
+gwl3.0,gwl,13,0,132,15
+gwl4.0,gwl,9,0,143,8
+mid,ssp245,29,3,112,16
+mid,ssp585,11,0,126,23
+near,ssp245,12,3,90,55
+near,ssp585,10,5,87,58

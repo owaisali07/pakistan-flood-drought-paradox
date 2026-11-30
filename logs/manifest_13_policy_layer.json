@@ -1,0 +1,31 @@
+{
+ "step": "13_policy_layer",
+ "finished": "2026-11-25 13:16:03",
+ "status": "OK",
+ "seconds": 32.6,
+ "seed": 20261125,
+ "inputs": {
+  "D:\\Papers\\Paper 10\\results\\paradox_classification.csv": "2026-11-25 11:40",
+  "D:\\Papers\\Paper 10\\results\\H3_wetter_yet_drier.csv": "2026-11-25 12:12",
+  "D:\\Papers\\Paper 10\\results\\risk_district.csv": "2026-11-25 11:48",
+  "D:\\Papers\\Paper 10\\results\\decomposition_drivers.csv": "2026-11-25 11:46",
+  "D:\\Papers\\Paper 10\\results\\storyline_PR.csv": "2026-11-25 12:05",
+  "D:\\Papers\\Paper 10\\results\\vulnerability_index.csv": "2026-11-25 11:48",
+  "D:\\Papers\\Paper 10\\results\\exposure_decomposition.csv": "2026-11-25 11:48"
+ },
+ "outputs": {
+  "D:\\Papers\\Paper 10\\policy\\district_policy_table.csv": "2026-11-25 13:15",
+  "D:\\Papers\\Paper 10\\data_processed\\storage_stress_runs.parquet": "2026-11-25 13:16",
+  "D:\\Papers\\Paper 10\\policy\\adaptation_storage_gap.csv": "2026-11-25 13:16",
+  "D:\\Papers\\Paper 10\\policy\\adaptation_storage_curve.csv": "2026-11-25 13:16",
+  "D:\\Papers\\Paper 10\\policy\\top20_priority_districts.csv": "2026-11-25 13:16",
+  "D:\\Papers\\Paper 10\\policy\\briefs": "2026-11-25 11:49",
+  "D:\\Papers\\Paper 10\\policy\\policy_priority_matrix.png": "2026-11-25 13:16"
+ },
+ "notes": [
+  "Archetypes: {'Store-and-recharge': 103, 'Dual-urgent': 33, 'Flood-defence-first': 20, 'Drought-resilience-first': 4}; 15 briefs written",
+  "Instrument mapping uses only facts verified in Paper 9's refs/policy_context_notes.md; IRSA and the crop calendar are named as instruments without additional factual claims."
+ ],
+ "fallbacks": [],
+ "skips": []
+}

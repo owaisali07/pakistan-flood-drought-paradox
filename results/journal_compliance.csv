@@ -1,0 +1,10 @@
+requirement,passed,detail
+Title page with word count,PASS,main text 5786 words; abstract 258
+Abstract and Keywords,PASS,present
+"Main text = Introduction, Methods, Results, Use Cases, Discussion (in order); statements; references",PASS,Abstract | 1. Introduction | 2. Methods | 3. Results | 4. Use Cases | 5. Discussion | 6. Conclusions | Acknowledgments | Declaration of Interest Statement | Data Availability Statement | Software Availability Statement | References
+No sub-headings in main text,PASS,main headings only
+"Length (typical 5,000-8,000 words)",PASS,5786 words
+"Colour figures 300 dpi in TIFF, correct size (<= 190 mm)",PASS,Fig1_framework_observed_paradox.tif: 300 dpi RGB 190 mm; Fig2_gcm_evaluation.tif: 300 dpi RGB 163 mm; Fig3_M1_concentration_projections.tif: 300 dpi RGB 187 mm; Fig4_paradox_classification.tif: 300 dpi RGB 188 mm; Fig5_wetter_yet_drier_drivers.tif: 300 dpi RGB 182 mm; Fig6_storyline_probability_ratio.tif: 300 dpi RGB 177 mm; Fig7_risk_hazard_exposure_vulnerability.tif: 300 dpi RGB 185 mm; Fig8_policy_archetypes_priority_matrix.tif: 300 dpi RGB 190 mm; Fig9_adaptation_storage_gap.tif: 300 dpi RGB 175 mm; FigS1_uncertainty_partition.tif: 300 dpi RGB 176 mm; FigS2_out_of_sample_coverage.tif: 300 dpi RGB 121 mm
+Tables editable (native Word tables),PASS,5 Word tables
+Equations editable (native Word equations),PASS,12 OMML equations
+"SI units, upright (no km2, /yr, per year in main text; descriptive subscripts upright)",PASS,ok

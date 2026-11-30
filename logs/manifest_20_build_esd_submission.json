@@ -1,0 +1,29 @@
+{
+ "step": "20_build_esd_submission",
+ "finished": "2026-11-30 14:09:11",
+ "status": "OK",
+ "seconds": 27.7,
+ "seed": 20261125,
+ "inputs": {
+  "D:\\Papers\\Paper 10\\scripts\\17_build_manuscript.py": "2026-11-28 17:21",
+  "D:\\Papers\\Paper 10\\results\\key_numbers.json": "2026-11-28 17:21",
+  "D:\\Papers\\Paper 10\\figures\\ESD": "dir, 22 files, newest 2026-11-30 14:05"
+ },
+ "outputs": {
+  "D:\\Papers\\Paper 10\\submission_ESD\\Manuscript\\Manuscript_anonymised.docx": "2026-11-30 14:08",
+  "D:\\Papers\\Paper 10\\submission_ESD\\Manuscript\\Manuscript_anonymised.pdf": "2026-11-30 14:08",
+  "D:\\Papers\\Paper 10\\submission_ESD\\Title_Page\\Title_Page.docx": "2026-11-30 14:08",
+  "D:\\Papers\\Paper 10\\submission_ESD\\Title_Page\\Title_Page.pdf": "2026-11-30 14:08",
+  "D:\\Papers\\Paper 10\\submission_ESD\\Online_Resources\\Online_Resource_1.docx": "2026-11-30 14:09",
+  "D:\\Papers\\Paper 10\\submission_ESD\\Online_Resources\\Online_Resource_1.pdf": "2026-11-30 14:09",
+  "D:\\Papers\\Paper 10\\submission_ESD\\Online_Resources\\Online_Resource_2_district_results.xlsx": "2026-11-30 14:09",
+  "D:\\Papers\\Paper 10\\submission_ESD\\Figures": "2026-11-30 14:09",
+  "D:\\Papers\\Paper 10\\submission_ESD\\Cover_Letter\\Cover_Letter.docx": "2026-11-30 14:09",
+  "D:\\Papers\\Paper 10\\submission_ESD\\Cover_Letter\\Cover_Letter.pdf": "2026-11-30 14:09"
+ },
+ "notes": [
+  "ESD package: main text 5957 words, abstract 239 words, total with references 7392, 52 references (Springer style)"
+ ],
+ "fallbacks": [],
+ "skips": []
+}

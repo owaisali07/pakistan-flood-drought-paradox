@@ -1,0 +1,45 @@
+{
+ "step": "02_prepare_local_inputs",
+ "finished": "2026-11-25 11:24:43",
+ "status": "OK",
+ "seconds": 6.6,
+ "seed": 20261125,
+ "inputs": {
+  "D:\\Papers\\Paper 10\\data_raw\\boundaries\\pak_admin2.shp": "2026-08-14 07:21",
+  "D:\\Papers\\Paper 10\\data_raw\\nex_district": "dir, 101 files, newest 2026-10-04 03:45",
+  "D:\\Papers\\Paper 10\\data_raw\\gwl\\cmip6_warming_levels_one_ens_1850_1900.csv": "2026-10-12 19:09",
+  "D:\\Papers\\Paper 10\\data_raw\\paper9_raw\\soilgrids\\soilgrids_clay_sand_0_30cm_PAK_1km.tif": "2026-11-23 21:57",
+  "D:\\Papers\\Paper 10\\data_raw\\paper9_processed\\district_flood_maps.parquet": "2026-11-23 23:56",
+  "D:\\Papers\\Paper 10\\data_raw\\paper9_raw\\worldcover_cropland": "dir, 270 files, newest 2026-11-23 23:01",
+  "D:\\Papers\\Paper 10\\data_raw\\population_p3\\worldpop2020_district.csv": "2026-09-28 18:47",
+  "D:\\Papers\\Paper 10\\data_raw\\ssp_population\\SSP2.zip": "2026-11-13 12:21",
+  "D:\\Papers\\Paper 10\\data_raw\\ssp_population\\SSP5.zip": "2026-11-13 12:25",
+  "D:\\Papers\\Paper 10\\data_raw\\paper8_tables\\district_socioeconomic_indicators.csv": "2026-11-19 12:30"
+ },
+ "outputs": {
+  "D:\\Papers\\Paper 10\\results\\ensemble_inventory.csv": "2026-11-25 11:24",
+  "D:\\Papers\\Paper 10\\data_processed\\ssp_population_district.csv": "2026-11-25 11:24",
+  "D:\\Papers\\Paper 10\\data_processed\\districts.csv": "2026-11-25 11:24",
+  "D:\\Papers\\Paper 10\\results\\coverage_local_inputs.csv": "2026-11-25 11:24"
+ },
+ "notes": [
+  "NEX district series: 34 models; excluded ['TaiESM1', 'GFDL-CM4_gr2'] -> 33 GCMs",
+  "Inventory listed SoilGrids as 'south only'; Paper 9 has since produced a NATIONAL 1-km clay/sand layer (D:\\Papers\\Paper 9\\data\\raw\\soilgrids). Used as-is: the texture-lookup fallback was not needed. AWC = Saxton & Rawls (2006) theta33 - theta1500 with OM = 1% (SOC not local); S_max is then calibrated (09).",
+  "Cropland: ESA WorldCover 2021 class 40, 270 1-degree tiles covering 23-38N (national; Paper 9). The inventory's 23-31N limit and the MODIS-mask fallback no longer apply.",
+  "Flood maps: Paper 9 district table holds GFD 2010 and NATIONAL Sentinel-1 2022 and 2025 flood fractions; used as the flooded-district reference (Paper 7 UNOSAT 2022 not needed).",
+  "SSP population: district growth factors from the Wang et al. (2022) 1-km grids (world-file georeferencing applied), multiplied by WorldPop-2020 district totals (Paper 3) - same convention as Paper 9.",
+  "Tube-well irrigation share is not tabulated in the local Agricultural Census extracts; rainfed_share (complement of irrigated cultivated area) is used as the irrigation-dependence indicator."
+ ],
+ "fallbacks": [
+  "SoilGrids: 1 districts with <20% valid soil pixels (glacier/rock) take the provincial median AWC: Central Karachi",
+  "Vulnerability indicators (Paper 8, from Census 2023/PSLM/MPI/RWI/AgCensus) cover 136 of 160 districts; missing: {'Gilgit Baltistan': 14, 'Azad Kashmir': 10}. Missing districts are imputed in 12 (provincial pattern not available -> national median of each indicator) and flagged V_imputed."
+ ],
+ "skips": [
+  "HadGEM3-GC31-MM ssp245: no NEX run available locally (not produced by NEX-GDDP-CMIP6) - run omitted",
+  "IITM-ESM ssp245: only 85 of 86 yearly grid files - temperature incomplete",
+  "IITM-ESM ssp585: only 85 of 86 yearly grid files - temperature incomplete",
+  "scenario ssp126: download-only (inventory B12) - omitted; SSP2-4.5 and SSP5-8.5 retained",
+  "scenario ssp370: download-only (inventory B12) - omitted; SSP2-4.5 and SSP5-8.5 retained",
+  "SSP3 population is local but SSP3-7.0 climate is not; SSP3 exposure not computed"
+ ]
+}

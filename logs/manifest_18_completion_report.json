@@ -1,0 +1,34 @@
+{
+ "step": "18_completion_report",
+ "finished": "2026-11-28 17:22:29",
+ "status": "OK",
+ "seconds": 0.1,
+ "seed": 20261125,
+ "inputs": {
+  "D:\\Papers\\Paper 10\\logs\\manifest_01_link_existing_data.json": "2026-11-25 17:12",
+  "D:\\Papers\\Paper 10\\logs\\manifest_02_prepare_local_inputs.json": "2026-11-25 11:24",
+  "D:\\Papers\\Paper 10\\logs\\manifest_03_district_aggregation.json": "2026-11-25 11:32",
+  "D:\\Papers\\Paper 10\\logs\\manifest_04_et0_future.json": "2026-11-25 11:33",
+  "D:\\Papers\\Paper 10\\logs\\manifest_05_gcm_evaluation.json": "2026-11-25 11:34",
+  "D:\\Papers\\Paper 10\\logs\\manifest_06_bias_correction_qdm_daily.json": "2026-11-25 11:38",
+  "D:\\Papers\\Paper 10\\logs\\manifest_07_M1_concentration_future.json": "2026-11-25 11:39",
+  "D:\\Papers\\Paper 10\\logs\\manifest_08_paradox_classification.json": "2026-11-25 11:40",
+  "D:\\Papers\\Paper 10\\logs\\manifest_09_effective_rain_bucket.json": "2026-11-25 12:12",
+  "D:\\Papers\\Paper 10\\logs\\manifest_10_decomposition_drivers.json": "2026-11-25 11:46",
+  "D:\\Papers\\Paper 10\\logs\\manifest_11_storyline_probability.json": "2026-11-25 12:05",
+  "D:\\Papers\\Paper 10\\logs\\manifest_12_exposure_vulnerability_risk.json": "2026-11-25 11:48",
+  "D:\\Papers\\Paper 10\\logs\\manifest_13_policy_layer.json": "2026-11-25 13:16",
+  "D:\\Papers\\Paper 10\\logs\\manifest_14_uncertainty_partition.json": "2026-11-25 12:02",
+  "D:\\Papers\\Paper 10\\logs\\manifest_15_out_of_sample_2015_2025.json": "2026-11-25 11:52",
+  "D:\\Papers\\Paper 10\\logs\\manifest_16_figures.json": "2026-11-28 17:18",
+  "D:\\Papers\\Paper 10\\logs\\manifest_17_build_manuscript.json": "2026-11-28 17:22"
+ },
+ "outputs": {
+  "D:\\Papers\\Paper 10\\results\\acceptance_tests.csv": "2026-11-28 17:22",
+  "D:\\Papers\\Paper 10\\results\\journal_compliance.csv": "2026-11-28 17:22",
+  "D:\\Papers\\Paper 10\\COMPLETION_REPORT.md": "2026-11-28 17:22"
+ },
+ "notes": [],
+ "fallbacks": [],
+ "skips": []
+}

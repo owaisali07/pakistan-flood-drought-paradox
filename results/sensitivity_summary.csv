@@ -1,0 +1,27 @@
+variant,window,paradox,wetter_only,drier_only,wetter_yet_drier_spei,wetter_yet_drier_ssi,EF_robust_down,ssi_robust_up,median_dEF_pp
+"reference (CHIRPS, HG-SPEI, weights, 80%/FDR 0.05)",gwl2.0,108.0,35.0,16.0,98.0,9.0,120.0,9.0,-0.7450351367394137
+"reference (CHIRPS, HG-SPEI, weights, 80%/FDR 0.05)",gwl3.0,132.0,15.0,13.0,119.0,18.0,119.0,18.0,-1.0528289775053628
+obs reference ERA5-Land (adjusted) instead of CHIRPS,gwl2.0,94.0,54.0,11.0,88.0,,,,
+PET change damped by 50% (stylised PM-like bound),gwl2.0,70.0,73.0,12.0,63.0,,,,
+PET-free drought side (SPI-3),gwl2.0,0.0,143.0,0.0,0.0,,,,
+drought threshold -1.5,gwl2.0,143.0,0.0,17.0,132.0,,,,
+agreement 66%,gwl2.0,150.0,6.0,4.0,145.0,,,,
+agreement 90%,gwl2.0,66.0,41.0,25.0,45.0,,,,
+FDR alpha 0.10,gwl2.0,108.0,35.0,16.0,98.0,,,,
+equal model weights,gwl2.0,108.0,35.0,16.0,98.0,9.0,120.0,9.0,-0.7450351367394137
+obs reference ERA5-Land (adjusted) instead of CHIRPS,gwl3.0,116.0,31.0,13.0,108.0,,,,
+PET change damped by 50% (stylised PM-like bound),gwl3.0,82.0,65.0,12.0,70.0,,,,
+PET-free drought side (SPI-3),gwl3.0,0.0,147.0,0.0,0.0,,,,
+drought threshold -1.5,gwl3.0,147.0,0.0,13.0,134.0,,,,
+agreement 66%,gwl3.0,152.0,0.0,8.0,148.0,,,,
+agreement 90%,gwl3.0,98.0,29.0,28.0,63.0,,,,
+FDR alpha 0.10,gwl3.0,132.0,15.0,13.0,119.0,,,,
+equal model weights,gwl3.0,132.0,15.0,13.0,119.0,18.0,119.0,18.0,-1.0421398530403747
+S_max -25%,gwl2.0,,,,,7.0,126.0,7.0,-0.7963670293490155
+S_max -25%,gwl3.0,,,,,21.0,128.0,22.0,-1.069629142681755
+S_max +25%,gwl2.0,,,,,6.0,121.0,6.0,-0.7520490388075562
+S_max +25%,gwl3.0,,,,,16.0,123.0,16.0,-0.9925035635630297
+RR without antecedent-SSI feedback,gwl2.0,,,,,5.0,142.0,5.0,-0.3896417468786273
+RR without antecedent-SSI feedback,gwl3.0,,,,,15.0,146.0,15.0,-0.566375677784281
+constant runoff ratio (no intensity / SSI dependence),gwl2.0,,,,,1.0,0.0,1.0,0.0
+constant runoff ratio (no intensity / SSI dependence),gwl3.0,,,,,2.0,0.0,2.0,0.0

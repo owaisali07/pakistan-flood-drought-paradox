@@ -1,0 +1,23 @@
+{
+ "step": "04_et0_future",
+ "finished": "2026-11-25 11:33:53",
+ "status": "OK",
+ "seconds": 56.1,
+ "seed": 20261125,
+ "inputs": {
+  "D:\\Papers\\Paper 10\\data_processed\\districts.csv": "2026-11-25 11:24",
+  "D:\\Papers\\Paper 10\\data_raw\\paper9_processed\\era5land_district_daily.parquet": "2026-11-24 08:14",
+  "D:\\Papers\\Paper 10\\data_processed\\nex_district_temp": "dir (03 outputs)"
+ },
+ "outputs": {
+  "D:\\Papers\\Paper 10\\data_processed\\obs_daily.parquet": "2026-11-25 11:32",
+  "D:\\Papers\\Paper 10\\data_processed\\et0_raw": "2026-11-25 11:33"
+ },
+ "notes": [
+  "Observed annual ET0 1985-2014 (district median): Hargreaves at district scale 1475 mm, Paper 9 grid Hargreaves 1475 mm, Paper 9 Penman-Monteith 1166 mm; HG/PM ratio median 1.23",
+  "98 model ET0 files written (others up to date)",
+  "Penman-Monteith: not run (NEX hurs/rsds/sfcWind not local). Hargreaves is the national method."
+ ],
+ "fallbacks": [],
+ "skips": []
+}

@@ -1,0 +1,16 @@
+link,target,status,files,pattern
+nex_district,D:\Papers\Paper 3\Paper2_Monsoon_Regime\data\processed\district_series\nex,OK,101,*.parquet
+nex_grids,D:\Papers\Paper 3\Paper1_Seasonal_Clock\data\nex_gddp_cmip6,OK,8207,*/*/*.nc
+socioeconomic,D:\Papers\Paper 8\data_raw\05_socioeconomic,OK,2,relative_wealth_index/*.csv
+ssp_population,D:\Papers\Paper 7\data_open\ssp_population_wang2022,OK,3,SSP*.zip
+gwl,D:\Papers\Paper 8\data_raw\02_climate\cmip6_warming_levels,OK,1,cmip6_warming_levels_one_ens_1850_1900.csv
+obs_district,D:\Papers\Paper 3\Paper2_Monsoon_Regime\data\processed\district_series,OK,1,CHIRPS.parquet
+boundaries,D:\Papers\Paper 8\data_raw\01_boundaries,OK,1,pak_admin2.shp
+paper9_processed,D:\Papers\Paper 9\data\processed,OK,1,era5land_district_daily.parquet
+paper9_raw,D:\Papers\Paper 9\data\raw,OK,1,soilgrids/*.tif
+paper8_tables,D:\Papers\Paper 8\results\tables,OK,1,district_socioeconomic_indicators.csv
+population_p3,D:\Papers\Paper 3\Paper1_Seasonal_Clock\data\population,OK,1,worldpop2020_district.csv
+flood_maps_p7,D:\Papers\Paper 7\data_open\gee,OK,7,*
+histnat_pr,D:\Papers\Paper 7\data_open\cmip6_histnat_pr,OK,349,*/hist-nat/*/*.nc
+ne_countries,D:\Papers\Paper 1\glof-kui\data\raw\ne_countries,OK,1,ne_10m_admin_0_countries.shp
+ne_rivers,D:\Papers\Paper 1\glof-kui\data\raw\ne_rivers,OK,1,ne_10m_rivers_lake_centerlines.shp

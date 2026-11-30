@@ -1,0 +1,67 @@
+# Paper 10 - single source of truth for paths, ensemble, periods and thresholds.
+# All data are local (no downloads). data_raw\ holds directory junctions only (01_link_existing_data.py).
+
+project_root: 'D:\Papers\Paper 10'
+python: 'C:\Users\Owais\anaconda3\python.exe'
+seed: 20261125
+
+# --- junctions (link name under data_raw -> existing folder). First five = DATA_INVENTORY section C.
+links:
+  nex_district:      'D:\Papers\Paper 3\Paper2_Monsoon_Regime\data\processed\district_series\nex'
+  nex_grids:         'D:\Papers\Paper 3\Paper1_Seasonal_Clock\data\nex_gddp_cmip6'
+  socioeconomic:     'D:\Papers\Paper 8\data_raw\05_socioeconomic'
+  ssp_population:    'D:\Papers\Paper 7\data_open\ssp_population_wang2022'
+  gwl:               'D:\Papers\Paper 8\data_raw\02_climate\cmip6_warming_levels'
+  # additional links (same principle, no copies) for inputs the inventory lists by path
+  obs_district:      'D:\Papers\Paper 3\Paper2_Monsoon_Regime\data\processed\district_series'
+  boundaries:        'D:\Papers\Paper 8\data_raw\01_boundaries'
+  paper9_processed:  'D:\Papers\Paper 9\data\processed'
+  paper9_raw:        'D:\Papers\Paper 9\data\raw'
+  paper8_tables:     'D:\Papers\Paper 8\results\tables'
+  population_p3:     'D:\Papers\Paper 3\Paper1_Seasonal_Clock\data\population'
+  flood_maps_p7:     'D:\Papers\Paper 7\data_open\gee'
+  histnat_pr:        'D:\Papers\Paper 7\data_open\cmip6_histnat_pr'
+  ne_countries:      'D:\Papers\Paper 1\glof-kui\data\raw\ne_countries'
+  ne_rivers:         'D:\Papers\Paper 1\glof-kui\data\raw\ne_rivers'
+
+# --- ensemble
+gcms_exclude: [TaiESM1, GFDL-CM4_gr2]
+scenarios: [ssp245, ssp585]
+scenarios_skipped: {ssp126: 'download-only (inventory B12)', ssp370: 'download-only (inventory B12)'}
+
+# --- periods
+baseline: [1985, 2014]
+obs_period: [1981, 2025]
+validation_split: {calibrate: [1985, 1999], validate: [2000, 2014]}
+out_of_sample: [2015, 2025]
+periods:
+  near: [2025, 2050]
+  mid:  [2051, 2075]
+  far:  [2076, 2100]
+gwls: [1.5, 2.0, 3.0, 4.0]          # 20-year windows from Hauser et al. crossing years (1850-1900 reference)
+risk_years: {'2030': [2021, 2040], '2050': [2041, 2060], '2080': [2071, 2090]}
+
+# --- indices / thresholds
+wet_day_mm: 1.0
+ssr_trace_mm: 0.1                    # singularity stochastic removal threshold (wet-day frequency adjustment)
+drought_thr: -1.0
+wet_thr: 1.0
+fdy_min_flood_months: 1
+fdy_min_drought_months: 3
+transition_window_months: 30
+storyline: {wet_floor: 1.0, wet_cap_p98: 2.054, dry_cap: -1.0, window_months: 30}
+
+# --- robustness
+robust_agreement: 0.80
+fdr_alpha: 0.05
+
+# --- bucket model
+bucket:
+  kge_target: 0.6
+  smax_multipliers: [0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0]
+  rr_cap: 0.95
+  root_depth_mm: 1000                 # ERA5-Land layers 1-3 (0-100 cm), the calibration target
+  smax_sensitivity: [0.75, 1.25]
+
+# --- QDM
+qdm: {window_years: 30, block_years: 10}

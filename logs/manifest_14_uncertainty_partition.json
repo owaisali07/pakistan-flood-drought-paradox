@@ -1,0 +1,23 @@
+{
+ "step": "14_uncertainty_partition",
+ "finished": "2026-11-25 12:02:33",
+ "status": "OK",
+ "seconds": 354.6,
+ "seed": 20261125,
+ "inputs": {
+  "D:\\Papers\\Paper 10\\data_processed\\annual": "dir, 395 files, newest 2026-11-25 11:55",
+  "D:\\Papers\\Paper 10\\data_processed\\spei": "dir, 65 files, newest 2026-11-25 11:39",
+  "D:\\Papers\\Paper 10\\data_raw\\obs_district\\ERA5L_adj.parquet": "2026-10-04 03:45"
+ },
+ "outputs": {
+  "D:\\Papers\\Paper 10\\results\\uncertainty_partition.csv": "2026-11-25 11:57",
+  "D:\\Papers\\Paper 10\\results\\hotspot_rank_stability.csv": "2026-11-25 11:58",
+  "D:\\Papers\\Paper 10\\results\\bootstrap_counts.csv": "2026-11-25 12:02",
+  "D:\\Papers\\Paper 10\\results\\sensitivity_summary.csv": "2026-11-25 12:02"
+ },
+ "notes": [
+  "Observed 1981-2025: PM vs HG SPEI-3 drought months Jaccard agreement 0.59; district-mean drought-month trend PM -0.46 vs HG -0.22 per decade"
+ ],
+ "fallbacks": [],
+ "skips": []
+}

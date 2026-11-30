@@ -1,0 +1,36 @@
+{
+ "step": "16_figures",
+ "finished": "2026-11-30 14:05:40",
+ "status": "OK",
+ "seconds": 32.3,
+ "seed": 20261125,
+ "inputs": {
+  "D:\\Papers\\Paper 10\\results\\M1_changes.csv": "2026-11-25 11:39",
+  "D:\\Papers\\Paper 10\\results\\paradox_classification.csv": "2026-11-25 11:40",
+  "D:\\Papers\\Paper 10\\results\\H3_wetter_yet_drier.csv": "2026-11-25 12:12",
+  "D:\\Papers\\Paper 10\\results\\decomposition_drivers.csv": "2026-11-25 11:46",
+  "D:\\Papers\\Paper 10\\results\\storyline_PR.csv": "2026-11-25 12:05",
+  "D:\\Papers\\Paper 10\\results\\risk_district.csv": "2026-11-25 11:48",
+  "D:\\Papers\\Paper 10\\results\\gcm_skill_weights.csv": "2026-11-25 11:34",
+  "D:\\Papers\\Paper 10\\results\\uncertainty_partition.csv": "2026-11-25 11:57",
+  "D:\\Papers\\Paper 10\\data_raw\\paper9_processed\\tables\\Table_S1_district_master.csv": "2026-11-30 09:40",
+  "D:\\Papers\\Paper 10\\policy\\district_policy_table.csv": "2026-11-25 13:15"
+ },
+ "outputs": {
+  "D:\\Papers\\Paper 10\\figures\\Fig1_framework_observed_paradox.png": "2026-11-30 14:05",
+  "D:\\Papers\\Paper 10\\figures\\Fig2_gcm_evaluation.png": "2026-11-30 14:05",
+  "D:\\Papers\\Paper 10\\figures\\Fig3_M1_concentration_projections.png": "2026-11-30 14:05",
+  "D:\\Papers\\Paper 10\\figures\\Fig4_paradox_classification.png": "2026-11-30 14:05",
+  "D:\\Papers\\Paper 10\\figures\\Fig5_wetter_yet_drier_drivers.png": "2026-11-30 14:05",
+  "D:\\Papers\\Paper 10\\figures\\Fig6_storyline_probability_ratio.png": "2026-11-30 14:05",
+  "D:\\Papers\\Paper 10\\figures\\Fig7_risk_hazard_exposure_vulnerability.png": "2026-11-30 14:05",
+  "D:\\Papers\\Paper 10\\figures\\Fig8_policy_archetypes_priority_matrix.png": "2026-11-30 14:05",
+  "D:\\Papers\\Paper 10\\figures\\Fig9_adaptation_storage_gap.png": "2026-11-30 14:05",
+  "D:\\Papers\\Paper 10\\policy\\adaptation_storage_gap_curve.png": "2026-11-30 14:05",
+  "D:\\Papers\\Paper 10\\figures\\FigS1_uncertainty_partition.png": "2026-11-30 14:05",
+  "D:\\Papers\\Paper 10\\figures\\FigS2_out_of_sample_coverage.png": "2026-11-30 14:05"
+ },
+ "notes": [],
+ "fallbacks": [],
+ "skips": []
+}

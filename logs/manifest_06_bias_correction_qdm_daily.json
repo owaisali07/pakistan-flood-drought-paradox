@@ -1,0 +1,28 @@
+{
+ "step": "06_bias_correction_qdm_daily",
+ "finished": "2026-11-25 11:38:16",
+ "status": "OK",
+ "seconds": 14.8,
+ "seed": 20261125,
+ "inputs": {
+  "D:\\Papers\\Paper 10\\data_raw\\obs_district\\CHIRPS.parquet": "2026-10-04 02:49",
+  "D:\\Papers\\Paper 10\\data_processed\\obs_daily.parquet": "2026-11-25 11:32",
+  "D:\\Papers\\Paper 10\\data_raw\\nex_district": "dir, 101 files, newest 2026-10-04 03:45",
+  "D:\\Papers\\Paper 10\\data_processed\\et0_raw": "dir, 98 files, newest 2026-11-25 11:33"
+ },
+ "outputs": {
+  "D:\\Papers\\Paper 10\\data_processed\\qdm": "2026-11-25 11:34",
+  "D:\\Papers\\Paper 10\\results\\qdm_split_sample_validation.csv": "2026-11-25 11:36",
+  "D:\\Papers\\Paper 10\\results\\qdm_split_sample_summary.csv": "2026-11-25 11:38",
+  "D:\\Papers\\Paper 10\\results\\qdm_split_sample_interleaved.csv": "2026-11-25 11:38",
+  "D:\\Papers\\Paper 10\\results\\qdm_split_sample_interleaved_summary.csv": "2026-11-25 11:38"
+ },
+ "notes": [
+  "Interleaved odd/even split (primary test): |annual bias| 11.5% (raw 17.5%), |wet-day frequency bias| 5.5% (raw 25.0%), |P95 bias| 14.2% -> PASS (tolerance 15%).",
+  "Chronological split is dominated by a shift in CHIRPS itself: 2000-14 vs 1985-99 wet days +21%, annual rain +15% (district medians), which free-running GCMs cannot reproduce.",
+  "Split-sample (cal 1985-1999 -> val 2000-2014), median over models of district-median |bias|: annual P 10.1% (raw 16.1%), wet-day frequency 17.6% (raw 22.0%). Tolerance 15% -> FAIL. Residual errors include real 1985-99 vs 2000-14 variability.",
+  "ET0 is bias-corrected directly (multiplicative QDM of Hargreaves ET0) so the model's relative ET0 change in every quantile is preserved; temperatures are not separately corrected."
+ ],
+ "fallbacks": [],
+ "skips": []
+}

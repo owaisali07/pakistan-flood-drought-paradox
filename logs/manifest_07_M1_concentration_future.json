@@ -1,0 +1,23 @@
+{
+ "step": "07_M1_concentration_future",
+ "finished": "2026-11-25 11:39:18",
+ "status": "OK",
+ "seconds": 55.5,
+ "seed": 20261125,
+ "inputs": {
+  "D:\\Papers\\Paper 10\\data_processed\\qdm\\pr": "dir, 65 files, newest 2026-11-25 11:36",
+  "D:\\Papers\\Paper 10\\results\\gcm_skill_weights.csv": "2026-11-25 11:34"
+ },
+ "outputs": {
+  "D:\\Papers\\Paper 10\\data_processed\\annual": "2026-11-25 11:38",
+  "D:\\Papers\\Paper 10\\results\\M1_changes.csv": "2026-11-25 11:39",
+  "D:\\Papers\\Paper 10\\data_processed\\M1_window_values.pkl": "2026-11-25 11:39",
+  "D:\\Papers\\Paper 10\\results\\M1_province_gwl.csv": "2026-11-25 11:39",
+  "D:\\Papers\\Paper 10\\results\\validation_hist_M1.csv": "2026-11-25 11:39"
+ },
+ "notes": [
+  "H1 summary (SSP5-8.5, 2076-2100): D50: median change +0.04, robust up 3, down 2; PCI: median change +0.15, robust up 2, down 0; R95share: median change +0.09, robust up 146, down 0; CDD: median change -3.20, robust up 0, down 7; HYINT: median change +0.17, robust up 126, down 0; prcptot: median change +30.25, robust up 131, down 0"
+ ],
+ "fallbacks": [],
+ "skips": []
+}

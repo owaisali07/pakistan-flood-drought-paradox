@@ -1,0 +1,13 @@
+input,status,detail
+NEX pr district series (33 GCMs),OK,65 runs
+NEX tasmax/tasmin/tas grids,PARTIAL,min yearly files per run 65
+NEX hurs/rsds/sfcWind (PM ET0),NOT LOCAL -> Hargreaves,inventory B2 download-only
+CHIRPS district daily,OK,1981-2025
+ERA5-Land district Tmax/Tmin/HG-ET0/SM/runoff (Paper 9),OK,1981-2025
+SoilGrids texture -> AWC,OK (national),1 districts filled
+WorldCover cropland,OK (national),270 tiles
+Flood maps 2010/2022/2025,OK,"GFD 2010; Sentinel-1 2022, 2025 national (Paper 9)"
+GRACE TWS,NOT USED,storage memory not projected (no projection of TWS possible)
+SSP2/SSP5 population,OK,"2020, 2030, 2050, 2080"
+Vulnerability indicators,PARTIAL,"136/160 districts (GB, AJK missing)"
+SSP1-2.6 / SSP3-7.0 climate,NOT LOCAL -> omitted,inventory B12

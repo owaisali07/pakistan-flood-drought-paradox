@@ -1,0 +1,35 @@
+{
+ "step": "03_district_aggregation",
+ "finished": "2026-11-25 11:32:49",
+ "status": "OK",
+ "seconds": 37.0,
+ "seed": 20261125,
+ "inputs": {
+  "D:\\Papers\\Paper 10\\data_raw\\paper9_processed\\era5land_district_daily.parquet": "2026-11-24 08:14",
+  "D:\\Papers\\Paper 10\\data_raw\\boundaries\\pak_admin2.shp": "2026-08-14 07:21",
+  "D:\\Papers\\Paper 10\\data_raw\\nex_grids": "dir, yearly NetCDF per model/scenario (tasmax, tasmin, tas, pr)",
+  "D:\\Papers\\Paper 10\\data_raw\\nex_district": "dir, 101 files, newest 2026-10-04 03:45"
+ },
+ "outputs": {
+  "D:\\Papers\\Paper 10\\data_processed\\weights_nex_0p25.npz": "2026-11-25 11:25",
+  "D:\\Papers\\Paper 10\\data_processed\\obs_dtr_doy_clim.parquet": "2026-11-25 11:32",
+  "D:\\Papers\\Paper 10\\data_processed\\nex_district_temp": "2026-11-25 11:25",
+  "D:\\Papers\\Paper 10\\results\\check_pr_aggregation.csv": "2026-11-25 11:32"
+ },
+ "notes": [
+  "pr confirmation vs Paper 3 NEX district series (98 runs): pooled r median 0.9953, min 0.9629; total bias median +0.09% (range -6.58 to +1.01%); worst single-district r 0.498",
+  "Daily precipitation used downstream = Paper 3 ready-made NEX district series (as designed); tasmax/tasmin from this aggregation."
+ ],
+ "fallbacks": [
+  "CESM2-WACCM historical: NEX-GDDP-CMIP6 has no tasmax/tasmin for this model (only pr, tas); Tmax/Tmin = tas +/- DTR/2 with the observed ERA5-Land 1985-2014 day-of-year DTR climatology (31-day smoothed). ET0 change is then driven by tas only (DTR held fixed).",
+  "CESM2 historical: NEX-GDDP-CMIP6 has no tasmax/tasmin for this model (only pr, tas); Tmax/Tmin = tas +/- DTR/2 with the observed ERA5-Land 1985-2014 day-of-year DTR climatology (31-day smoothed). ET0 change is then driven by tas only (DTR held fixed).",
+  "IITM-ESM historical: NEX-GDDP-CMIP6 has no tasmax/tasmin for this model (only pr, tas); Tmax/Tmin = tas +/- DTR/2 with the observed ERA5-Land 1985-2014 day-of-year DTR climatology (31-day smoothed). ET0 change is then driven by tas only (DTR held fixed).",
+  "IITM-ESM ssp585: NEX-GDDP-CMIP6 has no tasmax/tasmin for this model (only pr, tas); Tmax/Tmin = tas +/- DTR/2 with the observed ERA5-Land 1985-2014 day-of-year DTR climatology (31-day smoothed). ET0 change is then driven by tas only (DTR held fixed).",
+  "CESM2 ssp585: NEX-GDDP-CMIP6 has no tasmax/tasmin for this model (only pr, tas); Tmax/Tmin = tas +/- DTR/2 with the observed ERA5-Land 1985-2014 day-of-year DTR climatology (31-day smoothed). ET0 change is then driven by tas only (DTR held fixed).",
+  "CESM2-WACCM ssp585: NEX-GDDP-CMIP6 has no tasmax/tasmin for this model (only pr, tas); Tmax/Tmin = tas +/- DTR/2 with the observed ERA5-Land 1985-2014 day-of-year DTR climatology (31-day smoothed). ET0 change is then driven by tas only (DTR held fixed).",
+  "CESM2 ssp245: NEX-GDDP-CMIP6 has no tasmax/tasmin for this model (only pr, tas); Tmax/Tmin = tas +/- DTR/2 with the observed ERA5-Land 1985-2014 day-of-year DTR climatology (31-day smoothed). ET0 change is then driven by tas only (DTR held fixed).",
+  "IITM-ESM ssp245: NEX-GDDP-CMIP6 has no tasmax/tasmin for this model (only pr, tas); Tmax/Tmin = tas +/- DTR/2 with the observed ERA5-Land 1985-2014 day-of-year DTR climatology (31-day smoothed). ET0 change is then driven by tas only (DTR held fixed).",
+  "CESM2-WACCM ssp245: NEX-GDDP-CMIP6 has no tasmax/tasmin for this model (only pr, tas); Tmax/Tmin = tas +/- DTR/2 with the observed ERA5-Land 1985-2014 day-of-year DTR climatology (31-day smoothed). ET0 change is then driven by tas only (DTR held fixed)."
+ ],
+ "skips": []
+}

@@ -1,0 +1,33 @@
+{
+ "step": "01_link_existing_data",
+ "finished": "2026-11-25 17:12:51",
+ "status": "OK",
+ "seconds": 0.2,
+ "seed": 20261125,
+ "inputs": {
+  "D:\\Papers\\Paper 3\\Paper2_Monsoon_Regime\\data\\processed\\district_series\\nex": "dir, 101 files, newest 2026-10-04 03:45",
+  "D:\\Papers\\Paper 3\\Paper1_Seasonal_Clock\\data\\nex_gddp_cmip6": "dir, 8207 yearly NetCDF files",
+  "D:\\Papers\\Paper 8\\data_raw\\05_socioeconomic": "dir, 386 files, newest 2026-11-14 18:32",
+  "D:\\Papers\\Paper 7\\data_open\\ssp_population_wang2022": "dir, 4 files, newest 2026-11-13 12:28",
+  "D:\\Papers\\Paper 8\\data_raw\\02_climate\\cmip6_warming_levels": "dir, 3 files, newest 2026-10-12 19:09",
+  "D:\\Papers\\Paper 3\\Paper2_Monsoon_Regime\\data\\processed\\district_series": "dir, 106 files, newest 2026-10-04 03:53",
+  "D:\\Papers\\Paper 8\\data_raw\\01_boundaries": "dir, 63 files, newest 2026-11-14 11:20",
+  "D:\\Papers\\Paper 9\\data\\processed": "dir, 59 files, newest 2026-11-24 11:05",
+  "D:\\Papers\\Paper 9\\data\\raw": "dir, 1305 files, newest 2026-11-24 10:50",
+  "D:\\Papers\\Paper 8\\results\\tables": "dir, 34 files, newest 2026-11-19 12:30",
+  "D:\\Papers\\Paper 3\\Paper1_Seasonal_Clock\\data\\population": "dir, 12 files, newest 2026-09-28 18:48",
+  "D:\\Papers\\Paper 7\\data_open\\gee": "dir, 920 files, newest 2026-11-16 20:25",
+  "D:\\Papers\\Paper 7\\data_open\\cmip6_histnat_pr": "dir, 350 files, newest 2026-11-13 14:37",
+  "D:\\Papers\\Paper 1\\glof-kui\\data\\raw\\ne_countries": "dir, 7 files, newest 2026-09-05 18:49",
+  "D:\\Papers\\Paper 1\\glof-kui\\data\\raw\\ne_rivers": "dir, 7 files, newest 2026-09-05 18:49"
+ },
+ "outputs": {
+  "D:\\Papers\\Paper 10\\results\\coverage_links.csv": "2026-11-25 17:12"
+ },
+ "notes": [
+  "junction created: data_raw\\ne_countries -> D:\\Papers\\Paper 1\\glof-kui\\data\\raw\\ne_countries",
+  "junction created: data_raw\\ne_rivers -> D:\\Papers\\Paper 1\\glof-kui\\data\\raw\\ne_rivers"
+ ],
+ "fallbacks": [],
+ "skips": []
+}

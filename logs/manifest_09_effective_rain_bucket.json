@@ -1,0 +1,29 @@
+{
+ "step": "09_effective_rain_bucket",
+ "finished": "2026-11-25 12:12:00",
+ "status": "OK",
+ "seconds": 67.2,
+ "seed": 20261125,
+ "inputs": {
+  "D:\\Papers\\Paper 10\\data_raw\\paper9_processed\\M3_event_catalogue.parquet": "2026-11-24 09:00",
+  "D:\\Papers\\Paper 10\\data_processed\\districts.csv": "2026-11-25 11:24",
+  "D:\\Papers\\Paper 10\\data_raw\\paper9_processed\\tables\\Table_M3_runoff_ratio_mixedlm.csv": "2026-11-24 10:50",
+  "D:\\Papers\\Paper 10\\data_raw\\paper9_processed\\era5land_sm_ro_district_daily.parquet": "2026-11-24 08:59"
+ },
+ "outputs": {
+  "D:\\Papers\\Paper 10\\results\\bucket_rr_function.csv": "2026-11-25 12:10",
+  "D:\\Papers\\Paper 10\\results\\bucket_calibration.csv": "2026-11-25 12:11",
+  "D:\\Papers\\Paper 10\\data_processed\\bucket_params.pkl": "2026-11-25 12:11",
+  "D:\\Papers\\Paper 10\\data_processed\\annual": "2026-11-25 11:57",
+  "D:\\Papers\\Paper 10\\data_processed\\bucket_window_values.pkl": "2026-11-25 12:11",
+  "D:\\Papers\\Paper 10\\results\\bucket_changes.csv": "2026-11-25 12:12",
+  "D:\\Papers\\Paper 10\\results\\H3_wetter_yet_drier.csv": "2026-11-25 12:12"
+ },
+ "notes": [
+  "RR refit on 15646 Paper 9 events; slopes vs Paper 9 table: z_ant_SSI 0.3152 (P9 0.3152), z_intensity 0.3237 (P9 0.3237), z_clay 0.2110 (P9 0.2232), z_cropland -0.2623 (P9 -0.2666)",
+  "Bucket calibration forcing: ERA5-Land precipitation (forcing-consistent with the ERA5-Land SSI target).",
+  "Bucket calibration (1985-2014, ERA5-Land forcing) KGE(SSI-3) median 0.891 (IQR 0.77-0.94); 142/160 districts >= 0.6; split-sample (cal 1985-99 -> 2000-14) median 0.847; out-of-sample 2015-2025 median 0.784. CHIRPS forcing: KGE(SSI-3) median 0.574, r 0.574; 2015-25 KGE -0.075 (r 0.626; the drop is a mean wet bias from the CHIRPS 2000s shift)"
+ ],
+ "fallbacks": [],
+ "skips": []
+}

@@ -1,0 +1,21 @@
+{
+ "step": "15_out_of_sample_2015_2025",
+ "finished": "2026-11-25 11:52:35",
+ "status": "OK",
+ "seconds": 29.6,
+ "seed": 20261125,
+ "inputs": {
+  "D:\\Papers\\Paper 10\\data_processed\\obs_spei_spi.parquet": "2026-11-25 11:47",
+  "D:\\Papers\\Paper 10\\data_processed\\spei": "dir, 65 files, newest 2026-11-25 11:39",
+  "D:\\Papers\\Paper 10\\data_processed\\qdm\\pr": "dir, 65 files, newest 2026-11-25 11:36"
+ },
+ "outputs": {
+  "D:\\Papers\\Paper 10\\results\\out_of_sample_2015_2025.csv": "2026-11-25 11:52",
+  "D:\\Papers\\Paper 10\\results\\out_of_sample_sequence_2022_2025.csv": "2026-11-25 11:52"
+ },
+ "notes": [
+  "2022->2024-25 sequence observed in 106 districts; SSP2-4.5 ensemble probability of >=1 such event in 2015-2022 monsoons: 0.53 where observed vs 0.64 elsewhere (baseline climatology 0.30); Brier skill vs climatology +0.274"
+ ],
+ "fallbacks": [],
+ "skips": []
+}

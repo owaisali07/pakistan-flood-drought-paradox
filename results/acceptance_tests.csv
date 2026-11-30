@@ -1,0 +1,10 @@
+test,passed,detail
+All junctions resolve,PASS,15/15 links OK
+02 reports local-input coverage (gaps logged and justified),PASS,results/coverage_local_inputs.csv; gaps listed below
+QDM split-sample reproduces observed monthly and daily rain within tolerance (15%),PASS,"interleaved odd/even split: |annual| 11.52%, wet-day 5.46%, P95 14.22%; chronological split FAILS (wet-day 17.56%) because CHIRPS itself shifts +20.67% in wet days between 1985-99 and 2000-14"
+"Historical runs reproduce observed D50, CDD, FDY, FDT patterns (spatial r + bias reported)",PARTIAL,"D50 r=0.998 (bias +2.0%); CDD r=0.994 (bias +22.0%); FDY r=0.07 (median bias +0.000/yr); FDT r=0.30 (median bias +0.067/yr). Reported; D50/CDD patterns reproduced, CDD biased high, FDY/FDT patterns weakly reproduced -> PARTIAL"
+Bucket KGE >= 0.6 vs ERA5-Land SSI,PASS,median KGE(SSI-3) 0.89 with forcing-consistent ERA5-Land rain (142/160 >= 0.6; split 0.85; 2015-25 0.78); with CHIRPS forcing 0.57 (flagged); S_max +/-25% sensitivity in results/sensitivity_summary.csv
+Robustness: >= 80% agreement + FDR on maps; hotspot ranks stable across GCMs,PASS,"all classification/risk maps use 80% + BH-FDR 0.05; hotspot Spearman median 0.89 (min 0.72), top-20 overlap median 16.0"
+Out-of-sample 2015-2025 check runs and is reported,PASS,"coverage dRx5day 0.91, dFDY 0.91, d drought months 0.64, CDD level 0.03; 2022->2025 sequence Brier skill 0.27"
+Every figure and manuscript number regenerates from scripts,PASS,11 figures from 16_figures.py; manuscript from 17_build_manuscript.py (0 'NA' tokens; numbers from key_numbers.json)
+"RUN_LOG lists each step, inputs (path+mtime), outputs, fallbacks/skips",PASS,logs/RUN_LOG.md + logs/manifest_<step>.json

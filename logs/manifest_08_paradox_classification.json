@@ -1,0 +1,28 @@
+{
+ "step": "08_paradox_classification",
+ "finished": "2026-11-25 11:40:32",
+ "status": "OK",
+ "seconds": 62.6,
+ "seed": 20261125,
+ "inputs": {
+  "D:\\Papers\\Paper 10\\data_processed\\qdm": "dir, 130 files, newest 2026-11-25 11:36",
+  "D:\\Papers\\Paper 10\\data_processed\\annual": "dir, 65 files, newest 2026-11-25 11:38",
+  "D:\\Papers\\Paper 10\\results\\gcm_skill_weights.csv": "2026-11-25 11:34"
+ },
+ "outputs": {
+  "D:\\Papers\\Paper 10\\data_processed\\transitions_windows.parquet": "2026-11-25 11:40",
+  "D:\\Papers\\Paper 10\\data_processed\\spei": "2026-11-25 11:39",
+  "D:\\Papers\\Paper 10\\data_processed\\paradox_window_values.pkl": "2026-11-25 11:40",
+  "D:\\Papers\\Paper 10\\results\\paradox_indicator_changes.csv": "2026-11-25 11:40",
+  "D:\\Papers\\Paper 10\\results\\paradox_classification.csv": "2026-11-25 11:40",
+  "D:\\Papers\\Paper 10\\results\\paradox_class_counts.csv": "2026-11-25 11:40",
+  "D:\\Papers\\Paper 10\\results\\paradox_class_counts_by_province.csv": "2026-11-25 11:40",
+  "D:\\Papers\\Paper 10\\results\\validation_hist_paradox.csv": "2026-11-25 11:40"
+ },
+ "notes": [
+  "SPEI log-logistic fit accepted for 78.6% of district-months (rest: empirical Gringorten)",
+  "Drought side uses Hargreaves-SPEI; Hargreaves responds to temperature only and is known to overstate warming-driven PET increases relative to Penman-Monteith - class_spi (PET-free) is reported as a bound."
+ ],
+ "fallbacks": [],
+ "skips": []
+}

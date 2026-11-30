@@ -1,0 +1,71 @@
+window,scenario,province,drier-only,no robust change,paradox,wetter-only
+far,ssp245,Azad Kashmir,0,0,2,8
+far,ssp245,Balochistan,17,0,18,0
+far,ssp245,Gilgit Baltistan,0,0,12,2
+far,ssp245,Islamabad,1,0,0,0
+far,ssp245,Khyber Pakhtunkhwa,5,0,25,5
+far,ssp245,Punjab,5,0,31,0
+far,ssp245,Sindh,0,0,29,0
+far,ssp585,Azad Kashmir,0,0,7,3
+far,ssp585,Balochistan,13,0,22,0
+far,ssp585,Gilgit Baltistan,0,0,14,0
+far,ssp585,Islamabad,0,0,1,0
+far,ssp585,Khyber Pakhtunkhwa,0,0,31,4
+far,ssp585,Punjab,0,0,36,0
+far,ssp585,Sindh,0,0,29,0
+gwl1.5,gwl,Azad Kashmir,0,0,0,10
+gwl1.5,gwl,Balochistan,10,0,25,0
+gwl1.5,gwl,Gilgit Baltistan,0,0,1,13
+gwl1.5,gwl,Islamabad,0,0,0,1
+gwl1.5,gwl,Khyber Pakhtunkhwa,1,0,4,30
+gwl1.5,gwl,Punjab,0,1,15,20
+gwl1.5,gwl,Sindh,0,0,29,0
+gwl2.0,gwl,Azad Kashmir,0,0,0,10
+gwl2.0,gwl,Balochistan,12,0,23,0
+gwl2.0,gwl,Gilgit Baltistan,2,0,4,8
+gwl2.0,gwl,Islamabad,0,0,0,1
+gwl2.0,gwl,Khyber Pakhtunkhwa,1,0,26,8
+gwl2.0,gwl,Punjab,1,1,26,8
+gwl2.0,gwl,Sindh,0,0,29,0
+gwl3.0,gwl,Azad Kashmir,0,0,2,8
+gwl3.0,gwl,Balochistan,12,0,23,0
+gwl3.0,gwl,Gilgit Baltistan,0,0,12,2
+gwl3.0,gwl,Islamabad,0,0,0,1
+gwl3.0,gwl,Khyber Pakhtunkhwa,0,0,32,3
+gwl3.0,gwl,Punjab,1,0,34,1
+gwl3.0,gwl,Sindh,0,0,29,0
+gwl4.0,gwl,Azad Kashmir,0,0,6,4
+gwl4.0,gwl,Balochistan,9,0,26,0
+gwl4.0,gwl,Gilgit Baltistan,0,0,13,1
+gwl4.0,gwl,Islamabad,0,0,1,0
+gwl4.0,gwl,Khyber Pakhtunkhwa,0,0,33,2
+gwl4.0,gwl,Punjab,0,0,35,1
+gwl4.0,gwl,Sindh,0,0,29,0
+mid,ssp245,Azad Kashmir,2,1,1,6
+mid,ssp245,Balochistan,16,0,19,0
+mid,ssp245,Gilgit Baltistan,2,0,9,3
+mid,ssp245,Islamabad,0,0,0,1
+mid,ssp245,Khyber Pakhtunkhwa,6,2,25,2
+mid,ssp245,Punjab,3,0,29,4
+mid,ssp245,Sindh,0,0,29,0
+mid,ssp585,Azad Kashmir,0,0,0,10
+mid,ssp585,Balochistan,11,0,24,0
+mid,ssp585,Gilgit Baltistan,0,0,10,4
+mid,ssp585,Islamabad,0,0,0,1
+mid,ssp585,Khyber Pakhtunkhwa,0,0,31,4
+mid,ssp585,Punjab,0,0,32,4
+mid,ssp585,Sindh,0,0,29,0
+near,ssp245,Azad Kashmir,0,0,0,10
+near,ssp245,Balochistan,12,0,23,0
+near,ssp245,Gilgit Baltistan,0,1,3,10
+near,ssp245,Islamabad,0,0,0,1
+near,ssp245,Khyber Pakhtunkhwa,0,2,15,18
+near,ssp245,Punjab,0,0,20,16
+near,ssp245,Sindh,0,0,29,0
+near,ssp585,Azad Kashmir,0,0,0,10
+near,ssp585,Balochistan,10,0,25,0
+near,ssp585,Gilgit Baltistan,0,0,4,10
+near,ssp585,Islamabad,0,0,0,1
+near,ssp585,Khyber Pakhtunkhwa,0,2,10,23
+near,ssp585,Punjab,0,3,19,14
+near,ssp585,Sindh,0,0,29,0

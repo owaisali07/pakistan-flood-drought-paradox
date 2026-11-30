@@ -1,0 +1,18 @@
+{
+ "step": "10_decomposition_drivers",
+ "finished": "2026-11-25 11:46:32",
+ "status": "OK",
+ "seconds": 77.3,
+ "seed": 20261125,
+ "inputs": {
+  "D:\\Papers\\Paper 10\\data_processed\\qdm": "dir, 130 files, newest 2026-11-25 11:36",
+  "D:\\Papers\\Paper 10\\data_processed\\bucket_params.pkl": "2026-11-25 11:44"
+ },
+ "outputs": {
+  "D:\\Papers\\Paper 10\\data_processed\\decomposition_runs.parquet": "2026-11-25 11:46",
+  "D:\\Papers\\Paper 10\\results\\decomposition_drivers.csv": "2026-11-25 11:46"
+ },
+ "notes": [],
+ "fallbacks": [],
+ "skips": []
+}

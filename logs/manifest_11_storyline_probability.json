@@ -1,0 +1,24 @@
+{
+ "step": "11_storyline_probability",
+ "finished": "2026-11-25 12:05:20",
+ "status": "OK",
+ "seconds": 7.9,
+ "seed": 20261125,
+ "inputs": {
+  "D:\\Papers\\Paper 10\\data_processed\\obs_daily.parquet": "2026-11-25 11:32",
+  "D:\\Papers\\Paper 10\\data_processed\\spei": "dir, 65 files, newest 2026-11-25 11:39"
+ },
+ "outputs": {
+  "D:\\Papers\\Paper 10\\data_processed\\obs_spei_spi.parquet": "2026-11-25 12:05",
+  "D:\\Papers\\Paper 10\\results\\storyline_thresholds.csv": "2026-11-25 12:05",
+  "D:\\Papers\\Paper 10\\data_processed\\storyline_event_counts.parquet": "2026-11-25 12:05",
+  "D:\\Papers\\Paper 10\\results\\storyline_PR.csv": "2026-11-25 12:05"
+ },
+ "notes": [
+  "Observed 2022->2024-25 sequence (JJAS-2022 SPEI-3 >= 1 and Rabi 2024-25 SPEI-3 <= -1) in 106 of 160 districts"
+ ],
+ "fallbacks": [],
+ "skips": [
+  "Hist-nat FAR: Paper 7 hist-nat pr (15 models) is on native CMIP6 grids and the matching native historical runs are not local; a consistent p_nat/p_hist cannot be formed without downloads. FAR not computed."
+ ]
+}
