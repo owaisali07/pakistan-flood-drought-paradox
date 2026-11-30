@@ -148,7 +148,7 @@ with Run("20_build_esd_submission") as R:
         (OUT / f).mkdir(parents=True, exist_ok=True)
     R.inp(ROOT / "scripts" / "17_build_manuscript.py"); R.inp(RES / "key_numbers.json")
 
-    MAIN_F, SUPP, placed, unplaced, fig_seq, tab_seq = ns["inline_floats"](MAIN, ns["TABLES"], ns["FIGS"])
+    MAIN_F, SUPP, placed, unplaced, fig_seq, tab_seq = ns["inline_floats"](MAIN, ns["TABLES"].replace(" (all local; no data were downloaded for this study)", ""), ns["FIGS"])
     assert not unplaced and fig_seq and tab_seq, (placed, unplaced)
     FIGT = ns["FIG_TITLES"]
 
@@ -413,6 +413,41 @@ This Online Resource supports the article. It contains Table S1 (skill and weigh
     D.core_properties.comments = ""
     p_man = OUT / "Manuscript" / "Manuscript_anonymised.docx"
     D.save(p_man); R.out(p_man); to_pdf(p_man)
+
+    # ---- 1b. tables as separate editable Word files (Tables/Table1.docx ... ; Tables/Supplementary/TableS1.docx ...)
+    def table_blocks(md):
+        out, lines, i = [], md.splitlines(), 0
+        while i < len(lines):
+            m = re.match(r"\*\*Table (S?\d+)\*\*", lines[i])
+            if m:
+                j = i + 1
+                while j < len(lines) and not lines[j].startswith("|"):
+                    j += 1
+                k = j
+                while k < len(lines) and lines[k].startswith("|"):
+                    k += 1
+                out.append((m.group(1), lines[i] + "\n\n" + "\n".join(lines[j:k]) + "\n"))
+                i = k
+            else:
+                i += 1
+        return out
+    TB = OUT / "Tables"
+    (TB / "Supplementary").mkdir(parents=True, exist_ok=True)
+    main_md = body[:body.index("## References")]
+    all_main = new_doc(line_numbers=False)
+    blocks = table_blocks(main_md)
+    for n, md_ in blocks:
+        Dt = new_doc(line_numbers=False); render(Dt, md_)
+        pt = TB / f"Table{n}.docx"; Dt.save(pt); R.out(pt)
+        render(all_main, md_)
+    all_main.save(TB / "All_main_tables.docx"); R.out(TB / "All_main_tables.docx"); to_pdf(TB / "All_main_tables.docx")
+    all_s = new_doc(line_numbers=False)
+    for n, md_ in table_blocks(ESM_MD):
+        Dt = new_doc(line_numbers=False); render(Dt, md_)
+        pt = TB / "Supplementary" / f"Table{n}.docx"; Dt.save(pt); R.out(pt)
+        render(all_s, md_)
+    all_s.save(TB / "Supplementary" / "All_supplementary_tables.docx"); R.out(TB / "Supplementary" / "All_supplementary_tables.docx")
+    assert len(blocks) == 4, [b[0] for b in blocks]
 
     # ---- 2. title page (identifying information)
     T = new_doc(line_numbers=False)
