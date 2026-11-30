@@ -28,6 +28,7 @@ TITLE = "Why future floods will not end drought in Pakistan: district-level CMIP
 AUTHORS = [("Owais Ali", "a", False), ("Muhammad Shahid Iqbal", "a", True)]
 AFFIL = {"a": "Department of Space Science, Institute of Space Technology, Islamabad, Pakistan"}
 CORR = ("Muhammad Shahid Iqbal", "shahid.iqbal@grel.ist.edu.pk")
+ORCID = {"Owais Ali": "0000-0002-8414-8453"}
 ESD_EDITORS = "Prof. Otavio Jose de Oliveira (Editor-in-Chief) and the Guest Editors, Dr. Vikas Sharma, Prof. Ramona Rupeika-Apoga and Dr. Marcel C. Minutolo"
 
 # ------------------------------------------------------------------ reuse the narrative of 17 (prelude only)
@@ -116,7 +117,7 @@ KEYWORDS = ["Compound flood–drought extremes", "CMIP6 projections", "Effective
 
 DECL = f"""## Statements and Declarations
 
-**Funding** Funding information is provided on the separate title page to preserve anonymity during double-blind review.
+**Funding** The authors declare that no funds, grants, or other support were received during the preparation of this manuscript.
 
 **Competing interests** The authors have no relevant financial or non-financial interests to disclose.
 
@@ -328,7 +329,9 @@ with Run("20_build_esd_submission") as R:
     q = fmt(T.add_paragraph(), L, 1.15, 0, 3); rr = q.add_run("†"); rr.font.superscript = True; rr.font.size = Pt(10)
     rr = q.add_run(f"Corresponding author: {CORR[0]}. E-mail: {CORR[1]}"); rr.font.size = Pt(10)
     for nm, _, _ in AUTHORS:
-        runs(fmt(T.add_paragraph(), L, 1.15, 0, 2), f"ORCID ({nm}): [16-digit ORCID to be added]", 10)
+        oid = ORCID.get(nm)
+        runs(fmt(T.add_paragraph(), L, 1.15, 0, 2),
+             f"ORCID ({nm}): " + (f"https://orcid.org/{oid}" if oid else "[16-digit ORCID to be added]"), 10)
     tp = f"""
 **Article type** Original Paper
 
@@ -336,11 +339,11 @@ with Run("20_build_esd_submission") as R:
 
 **Acknowledgments** We thank the providers of the data used in this study: the World Climate Research Programme and the CMIP6 modeling groups, NASA for NEX-GDDP-CMIP6, the Climate Hazards Center at the University of California, Santa Barbara for CHIRPS, the European Centre for Medium-Range Weather Forecasts and the Copernicus Climate Change Service for ERA5-Land, the European Space Agency for WorldCover, ISRIC – World Soil Information for SoilGrids, Wang and colleagues for the SSP population grids, the Pakistan Bureau of Statistics for census and survey data, and Meta Data for Good for the relative wealth index.
 
-**Funding** [To be completed by the authors: name funding organizations in full with grant numbers, or state: "The authors declare that no funds, grants, or other support were received during the preparation of this manuscript."]
+**Funding** The authors declare that no funds, grants, or other support were received during the preparation of this manuscript.
 
 **Competing interests** The authors have no relevant financial or non-financial interests to disclose.
 
-**Author contributions** [Proposed, to be confirmed by the authors] Conceptualization: Owais Ali, Muhammad Shahid Iqbal; Methodology: Owais Ali; Software: Owais Ali; Formal analysis and investigation: Owais Ali; Visualization: Owais Ali; Writing – original draft preparation: Owais Ali; Writing – review and editing: Muhammad Shahid Iqbal, Owais Ali; Supervision: Muhammad Shahid Iqbal. All authors read and approved the final manuscript.
+**Author contributions** Conceptualization: Owais Ali, Muhammad Shahid Iqbal; Methodology: Owais Ali; Software: Owais Ali; Formal analysis and investigation: Owais Ali; Visualization: Owais Ali; Writing – original draft preparation: Owais Ali; Writing – review and editing: Muhammad Shahid Iqbal, Owais Ali; Supervision: Muhammad Shahid Iqbal. All authors read and approved the final manuscript.
 
 **Data availability** All input data are openly available from their providers (listed in the manuscript). The district-level datasets generated in this study are provided as Online Resource 2 and archived at {REPO_URL}.
 
