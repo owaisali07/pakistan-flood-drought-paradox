@@ -565,5 +565,24 @@ Department of Space Science, Institute of Space Technology, Islamabad, Pakistan
     p_cl = OUT / "Cover_Letter" / "Cover_Letter.docx"
     CL.save(p_cl); R.out(p_cl); to_pdf(p_cl)
 
+    # ---- 7. supplementary material as one zip (anonymised content only)
+    import zipfile
+    pz = OUT / "Supplementary_Material.zip"
+    members = [(OUT / "Online_Resources" / f, f"Online_Resource_1/{f}") for f in
+               ("Online_Resource_1.docx", "Online_Resource_1.pdf", "FigS1.eps", "FigS1.tif", "FigS2.eps", "FigS2.tif")]
+    members += [(OUT / "Online_Resources" / "Online_Resource_2_district_results.xlsx", "Online_Resource_2/Online_Resource_2_district_results.xlsx")]
+    members += [(f, f"Supplementary_Tables/{f.name}") for f in sorted((OUT / "Tables" / "Supplementary").glob("*.docx"))]
+    readme_txt = ("Supplementary material for: " + TITLE + "\n\n"
+                  "Online_Resource_1/  Supplementary information: Tables S1-S5 and Figs. S1-S2 (Word and PDF);\n"
+                  "                    Fig. S1 and Fig. S2 as EPS (vector) and TIFF (600 dpi)\n"
+                  "Online_Resource_2/  District-level results (Excel workbook; sheets described in Table S5)\n"
+                  "Supplementary_Tables/  Tables S1-S5 as separate editable Word files\n")
+    with zipfile.ZipFile(pz, "w", zipfile.ZIP_DEFLATED) as z:
+        for src_, arc in members:
+            assert src_.exists(), src_
+            z.write(src_, arc)
+        z.writestr("README.txt", readme_txt)
+    R.out(pz)
+
     R.note(f"ESD package: main text {nmain} words, abstract {nabs} words, total with references {total_words}, "
            f"{len(order)} references (Springer style)")
